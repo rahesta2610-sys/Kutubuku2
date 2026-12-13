@@ -77,6 +77,13 @@ canvas{display:block;width:100%;height:100%}
 .it button{min-width:104px;white-space:nowrap;background:var(--acc);color:#fff;border-color:var(--acc)}
 .box button:disabled{opacity:.45}
 #shx{width:100%;margin-top:10px}
+#shv{border:2px solid var(--line);border-radius:14px;padding:8px 10px;margin:0 0 6px}
+#shv b{font-size:.9rem}
+#shv .vr{display:flex;gap:6px;margin-top:6px}
+#shv input{flex:1;min-width:0;width:auto;margin:0}
+#shv .vr button{min-width:84px}
+#vs{font-size:.8rem;font-weight:700;margin-top:4px;min-height:1.1em}
+#vw{display:block;box-sizing:border-box;text-align:center;text-decoration:none;margin-top:6px;padding:10px;border-radius:12px;font-weight:800;background:#25d366;color:#07240f}
 .chip.pl{animation:chp .5s}
 @keyframes chp{50%{transform:scale(1.25);background:#ffe066;color:#5a2d00}}
 </style><script>window.MathJax={loader:{load:['input/asciimath','[tex]/mhchem']},tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],packages:{'[+]':['mhchem']},processEscapes:true},asciimath:{delimiters:[['`','`']]},svg:{fontCache:'global'},options:{enableMenu:false},startup:{typeset:false,pageReady(){return MathJax.startup.defaultPageReady().then(()=>{const q=window.__mjq||[];window.__mjq=[];q.forEach(e=>MathJax.typesetPromise([e]).catch(()=>{}))})}}};</script>
@@ -84,7 +91,7 @@ canvas{display:block;width:100%;height:100%}
 <canvas id="c"></canvas>
 <div id="hud"><span class="chip" id="hl"></span><span class="chip" id="hw"></span><span class="chip" id="hp"></span><span class="chip" id="hs" style="display:none"></span><span class="chip" id="hc" style="display:none"></span></div>
 <button id="shb" aria-label="Toko">🛒<small>Toko</small></button>
-<div id="shop"><div class="box"><div class="hd"><h1>🛒 Toko Ulat</h1><span id="shc"></span></div><p id="shm"></p><div id="shl"></div><button id="shx">Tutup &amp; lanjut main</button></div></div>
+<div id="shop"><div class="box"><div class="hd"><h1>🛒 Toko Ulat</h1><span id="shc"></span></div><p id="shm"></p><div id="shv"><b>🎟️ Kode Voucher</b><div class="vr"><input id="vk" placeholder="Masukkan kode voucher" autocomplete="off" maxlength="60"><button id="vb">Tukar</button></div><div id="vs"></div><a id="vw" target="_blank" rel="noopener">💬 Beli Voucher via WhatsApp</a></div><div id="shl"></div><button id="shx">Tutup &amp; lanjut main</button></div></div>
 <div id="bn"></div>
 <button id="nt" aria-label="Nitro"><span>⚡</span></button>
 <div id="ar">➤</div>
@@ -728,13 +735,29 @@ const ITEMS=[
  {ic:'👟',n:'Jamu Lincah',d:'Ulat dan kupu-kupu bergerak 20% lebih cepat (permanen).',p:10000,ok:()=>SHP.shoes?'Sudah dimiliki':'',buy:()=>{SHP.shoes=1}},
  {ic:'🛢️',n:'Tangki Nitro Hemat',d:'Nitro terpakai 35% lebih lambat (permanen).',p:9000,ok:()=>SHP.tank?'Sudah dimiliki':'',buy:()=>{SHP.tank=1}}];
 const $sh=$('shop'),$hc=$('hc'),$shb=$('shb');
+/* ----- voucher (Google Sheet "voucher" lewat Apps Script yang sama dengan index.html) ----- */
+const VAPI="https://script.google.com/macros/s/AKfycbzzY1HxRwPx5KVOCNCBXhCIGZvDGMXUk49r5pwdvO6OXJYQbdd_Q1WtlL7GwwmAasqN/exec",WA="6285150789752";
+let VBUSY=0;
+try{SHP.vb=Math.max(0,Math.floor(+localStorage.getItem('ulatbuku_vb')||0))}catch(e){SHP.vb=0}
+SHP.c=SHP.vb; /* saldo dari voucher tetap ada saat game diulang */
+const saveVb=()=>{try{localStorage.setItem('ulatbuku_vb',String(SHP.vb))}catch(e){}};
+function spend(p){const earned=SHP.c-SHP.vb;if(p>earned)SHP.vb-=p-earned;SHP.c-=p;saveVb()}
+function waUrl(){return 'https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent('Halo, saya ingin membeli voucher Si Ulat Buku.\nNama: '+(ID.nama||'-')+'\nKelas: '+(ID.kelas||'-'))}
+async function redeemV(){const k=($('vk').value||'').trim();if(!k||VBUSY)return;VBUSY=1;$('vb').disabled=true;const vs=$('vs');vs.style.color='';vs.textContent='Memeriksa voucher…';
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);let j;try{j=await(await fetch(VAPI+'?action=redeemVoucher&kode='+encodeURIComponent(k),{signal:c.signal})).json()}finally{clearTimeout(t)}
+  const h=Math.max(0,Math.floor(Number(j&&j.harga)||0));
+  if(j&&j.ok&&h>0){SHP.c+=h;SHP.vb+=h;saveVb();$('vk').value='';vs.style.color='var(--ok)';vs.textContent='✅ Voucher berhasil! +'+fmt(h)+' koin';sfx('ok')}
+  else{vs.style.color='var(--bad)';vs.textContent='❌ '+((j&&j.message)||'Voucher tidak valid');sfx('bad')}
+ }catch(x){vs.style.color='var(--bad)';vs.textContent='❌ Gagal terhubung ke server voucher'}
+ VBUSY=0;$('vb').disabled=false;render()}
+$('vb').onclick=redeemV;$('vk').onkeydown=e=>{if(e.key==='Enter')redeemV()};
 function render(){$('shc').textContent='🪙 '+fmt(SHP.c);const L=$('shl');L.textContent='';
  ITEMS.forEach(it=>{const why=it.ok(),r=document.createElement('div'),ic=document.createElement('div'),tx=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small'),bt=document.createElement('button');
   r.className='it';ic.className='ic';ic.textContent=it.ic;tx.className='tx';b.textContent=it.n;sm.textContent=it.d;tx.append(b,sm);
   if(why){const w=document.createElement('small');w.className='why';w.textContent=why;tx.appendChild(w)}
   bt.textContent='🪙 '+it.p;bt.disabled=!!why||SHP.c<it.p;bt.onclick=()=>buy(it);r.append(ic,tx,bt);L.appendChild(r)})}
-function buy(it){if(it.ok()||SHP.c<it.p){sfx('bad');return}SHP.c-=it.p;it.buy();sfx('ok');$('shm').textContent='✅ '+it.n+' berhasil dibeli';render()}
-function openShop(){if(MP.on||SHP.open||!ACT.includes(phase))return;SHP.open=1;try{windSfx(0)}catch(e){}$('shm').textContent='Game dijeda selama toko dibuka';render();$sh.className='show'}
+function buy(it){if(it.ok()||SHP.c<it.p){sfx('bad');return}spend(it.p);it.buy();sfx('ok');$('shm').textContent='✅ '+it.n+' berhasil dibeli';render()}
+function openShop(){if(MP.on||SHP.open||!ACT.includes(phase))return;SHP.open=1;try{windSfx(0)}catch(e){}$('shm').textContent='Game dijeda selama toko dibuka';$('vw').href=waUrl();if(!VBUSY)$('vs').textContent='';render();$sh.className='show'}
 function closeShop(){SHP.open=0;$sh.className=''}
 $shb.onclick=openShop;$('shx').onclick=closeShop;
 addEventListener('keydown',e=>{if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='b'||e.key==='B')SHP.open?closeShop():openShop();else if(e.key==='Escape'&&SHP.open)closeShop()});
@@ -744,7 +767,7 @@ const _ans=ans;ans=function(i,b){if(quiz&&!quiz.lock&&!MP.on&&i===quiz.q.a)addCo
 /* perisai menahan semua jenis serangan (ayam, burung, cuaca) */
 const _ll=loseLife;loseLife=function(m){if(SHP.shield>0&&lives>0&&!MP.on){SHP.shield--;banner('🛡️ Perisai menahan serangan!',2);hud();return}_ll(m)};
 /* mulai ulang = toko & item direset */
-const _rs=reset;reset=function(){SHP.c=SHP.shield=SHP.shoes=SHP.tank=0;closeShop();_rs.apply(this,arguments)};
+const _rs=reset;reset=function(){SHP.c=SHP.vb;SHP.shield=SHP.shoes=SHP.tank=0;closeShop();_rs.apply(this,arguments)};
 /* jeda saat toko terbuka + tampilan chip koin/tombol toko */
 let lt='',ls='',lb='';
 const _st=step;step=function(dt){
