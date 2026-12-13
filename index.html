@@ -59,10 +59,32 @@ canvas{display:block;width:100%;height:100%}
 #mv .mw.done{opacity:.95}
 #mv .mw.on{opacity:1;color:#fff6bf;transform:scale(1.18);text-shadow:0 0 6px #fff,0 0 14px #ffd23f,0 0 28px #ffb300,0 0 44px #ff9800}
 @keyframes mvin{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ===== TOKO ===== */
+#shb{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;width:60px;height:60px;border-radius:50%;border:3px solid var(--acc);background:var(--panel);color:var(--ink);font:700 1.5rem/1 inherit;display:none;flex-direction:column;align-items:center;justify-content:center;padding:0;touch-action:manipulation;box-shadow:0 3px 0 var(--line)}
+#shb small{font-size:.62rem}
+#shop{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(30,15,70,.55);padding:12px;box-sizing:border-box}
+#shop.show{display:flex}
+#shop .box{max-height:94%;overflow:auto;touch-action:pan-y}
+#shop .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+#shop .hd h1{font-size:1.5rem;margin:0}
+#shc{font-weight:800;font-size:1.15rem;background:#ffe066;color:#5a2d00;border-radius:999px;padding:2px 14px;box-shadow:0 2px 0 #b86e00}
+#shm{min-height:1.2em;margin:0 0 4px;font-weight:700;color:var(--ok)}
+.it{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:2px dashed var(--line)}
+.it .ic{font-size:1.9rem;width:2.3rem;text-align:center}
+.it .tx{flex:1;line-height:1.15;min-width:0}.it .tx b{display:block}.it .tx small{display:block;opacity:.75;font-size:.8rem}
+.it .tx small.why{color:var(--bad);opacity:1;font-weight:700}
+.it button{min-width:104px;white-space:nowrap;background:var(--acc);color:#fff;border-color:var(--acc)}
+.box button:disabled{opacity:.45}
+#shx{width:100%;margin-top:10px}
+.chip.pl{animation:chp .5s}
+@keyframes chp{50%{transform:scale(1.25);background:#ffe066;color:#5a2d00}}
 </style><script>window.MathJax={loader:{load:['input/asciimath','[tex]/mhchem']},tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],packages:{'[+]':['mhchem']},processEscapes:true},asciimath:{delimiters:[['`','`']]},svg:{fontCache:'global'},options:{enableMenu:false},startup:{typeset:false,pageReady(){return MathJax.startup.defaultPageReady().then(()=>{const q=window.__mjq||[];window.__mjq=[];q.forEach(e=>MathJax.typesetPromise([e]).catch(()=>{}))})}}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js"></script></head><body>
 <canvas id="c"></canvas>
-<div id="hud"><span class="chip" id="hl"></span><span class="chip" id="hw"></span><span class="chip" id="hp"></span><span class="chip" id="hs" style="display:none"></span></div>
+<div id="hud"><span class="chip" id="hl"></span><span class="chip" id="hw"></span><span class="chip" id="hp"></span><span class="chip" id="hs" style="display:none"></span><span class="chip" id="hc" style="display:none"></span></div>
+<button id="shb" aria-label="Toko">🛒<small>Toko</small></button>
+<div id="shop"><div class="box"><div class="hd"><h1>🛒 Toko Ulat</h1><span id="shc"></span></div><p id="shm"></p><div id="shl"></div><button id="shx">Tutup &amp; lanjut main</button></div></div>
 <div id="bn"></div>
 <button id="nt" aria-label="Nitro"><span>⚡</span></button>
 <div id="ar">➤</div>
@@ -70,7 +92,7 @@ canvas{display:block;width:100%;height:100%}
 <div id="sh"><button data-w="rain">☂️<small>Payung</small></button><button data-w="wind">🧵<small>Benang</small></button><button data-w="heat">🍃<small>Daun</small></button></div>
 <div id="st"><div id="kn"></div></div>
 <div id="quiz"><div class="box"><div id="qk"></div><div id="qt"></div><img id="qi" alt="" onerror="this.style.display='none'"><div id="opts"></div></div></div>
-<div id="ov" class="show"><div class="box"><h1 id="ot">Si Ulat Buku 🐛</h1><p id="op">Geser layar (atau tekan panah/WASD) untuk berjalan. Makan buku 📖 dan jawab soalnya agar tubuhmu membesar. Hindari patukan ayam 🐔 dan ambil ❤️ untuk menambah nyawa. Tahan tombol ⚡ untuk nitro; kalau habis, ambil item ⚡ dan jawab soalnya.</p><div id="sf"><input id="sn" maxlength="30" placeholder="Nama lengkap"><input id="sk" maxlength="10" placeholder="Kelas (mis. 7A)"><select id="sm"><option value="">Pilih mata pelajaran</option><option value="PAIBP">PAIBP</option><option value="INDO">INDO</option><option value="MTK">MTK</option><option value="IPA">IPA</option><option value="IPS">IPS</option><option value="INGGRIS">INGGRIS</option><option value="PPKN">PPKN</option><option value="SUNDA">SUNDA</option><option value="PJOK">PJOK</option><option value="TIK(KKA)">TIK(KKA)</option><option value="SBK">SBK</option></select><select id="sj" disabled><option value="">Semua materi</option></select><p id="sx"></p></div><button id="ob">Mulai</button><button id="mpb" style="width:100%;margin-top:8px">👥 Main bareng (Room)</button></div></div>
+<div id="ov" class="show"><div class="box"><h1 id="ot">Si Ulat Buku 🐛</h1><p id="op">Geser layar (atau tekan panah/WASD) untuk berjalan. Makan buku 📖 dan jawab soalnya agar tubuhmu membesar. Hindari patukan ayam 🐔 dan ambil ❤️ untuk menambah nyawa. Tahan tombol ⚡ untuk nitro; kalau habis, ambil item ⚡ dan jawab soalnya. Kumpulkan koin 🪙 dari setiap jawaban benar, lalu belanja di toko 🛒 (kiri bawah).</p><div id="sf"><input id="sn" maxlength="30" placeholder="Nama lengkap"><input id="sk" maxlength="10" placeholder="Kelas (mis. 7A)"><select id="sm"><option value="">Pilih mata pelajaran</option><option value="PAIBP">PAIBP</option><option value="INDO">INDO</option><option value="MTK">MTK</option><option value="IPA">IPA</option><option value="IPS">IPS</option><option value="INGGRIS">INGGRIS</option><option value="PPKN">PPKN</option><option value="SUNDA">SUNDA</option><option value="PJOK">PJOK</option><option value="TIK(KKA)">TIK(KKA)</option><option value="SBK">SBK</option></select><select id="sj" disabled><option value="">Semua materi</option></select><p id="sx"></p></div><button id="ob">Mulai</button><button id="mpb" style="width:100%;margin-top:8px">👥 Main bareng (Room)</button></div></div>
 <div id="room"><div class="box"><h1 style="font-size:1.5rem">👥 Room</h1><div id="r1"><input id="rn" maxlength="16" placeholder="Namamu"><select id="rr"><option value="player">Host ikut bermain</option><option value="spectator">Host jadi pengawas</option></select><button id="rc" style="width:100%;background:var(--acc);color:#fff;border-color:var(--acc);margin-bottom:10px">Buat room</button><input id="rk" maxlength="4" placeholder="KODE 4 HURUF" style="text-transform:uppercase"><button id="rj" style="width:100%">Gabung</button></div><div id="r2" style="display:none"><div id="rcode"></div><button id="rcp" style="width:100%;margin:6px 0 10px">📋 Salin kode</button><div id="rl"></div><p id="rinfo"></p><div id="rh"><div><button data-d="180" style="flex:1">3 mnt</button><button data-d="300" style="flex:1">5 mnt</button><button data-d="600" style="flex:1">10 mnt</button></div><select id="rw"><option value="auto">Cuaca: bergantian</option><option value="cerah">Cerah</option><option value="berawan">Berawan</option><option value="mendung">Mendung</option><option value="hujan">Hujan</option><option value="petir">Hujan petir</option><option value="salju">Salju</option><option value="semi">Musim semi</option></select><button id="rstart" style="width:100%;background:var(--acc);color:#fff;border-color:var(--acc)">Mulai (min. 2 pemain)</button></div></div><p id="rm"></p><button id="rx" style="width:100%">Kembali</button></div></div>
 <div id="cv"><div class="bg"></div><div class="fg"></div><canvas id="cvc"></canvas><button id="cvb">▶ Mulai Main</button></div><button id="mu">🔊</button>
 <button id="cb">📷</button>
@@ -78,6 +100,7 @@ canvas{display:block;width:100%;height:100%}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 const G=THREE,$=id=>document.getElementById(id),R=Math.random,pick=a=>a[R()*a.length|0],clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),wp=d=>d-60*Math.round(d/60),ease=k=>k*k*(3-2*k);
+const SHP={c:0,shield:0,shoes:0,tank:0,open:0};
 const BANK=`Ulat akan berubah menjadi apa?|Kupu-kupu|Katak|Lebah|Capung
 Planet tempat kita tinggal?|Bumi|Mars|Venus|Jupiter
 Berapa hari dalam seminggu?|7|5|6|8
@@ -347,7 +370,7 @@ function jend(e){if(js&&e.pointerId===js.id){js=null;jv.x=jv.y=0;st.style.displa
 
 /* ---------- update ---------- */
 function wormStep(dt,ix,iz){pop=Math.max(0,pop-dt*.8);const l=Math.min(1,Math.hypot(ix,iz)),mv=l>.12,h=head.position;
- if(mv){const m=Math.hypot(ix,iz),nx=ix/m,nz=iz/m;h.x+=nx*5.5*wsp*NM*l*dt;h.z+=nz*5.5*wsp*NM*l*dt;const ox=h.x>30?-60:h.x<-30?60:0,oz=h.z>30?-60:h.z<-30?60:0;if(ox||oz){segs.forEach(m=>{m.position.x+=ox;m.position.z+=oz});cam.position.x+=ox;cam.position.z+=oz;lv.x+=ox;lv.z+=oz}let da=Math.atan2(nx,nz)-face;da=Math.atan2(Math.sin(da),Math.cos(da));face+=da*Math.min(1,dt*12)}
+ if(mv){const m=Math.hypot(ix,iz),nx=ix/m,nz=iz/m;h.x+=nx*5.5*wsp*NM*(SHP.shoes?1.2:1)*l*dt;h.z+=nz*5.5*wsp*NM*(SHP.shoes?1.2:1)*l*dt;const ox=h.x>30?-60:h.x<-30?60:0,oz=h.z>30?-60:h.z<-30?60:0;if(ox||oz){segs.forEach(m=>{m.position.x+=ox;m.position.z+=oz});cam.position.x+=ox;cam.position.z+=oz;lv.x+=ox;lv.z+=oz}let da=Math.atan2(nx,nz)-face;da=Math.atan2(Math.sin(da),Math.cos(da));face+=da*Math.min(1,dt*12)}
  const sd=.55*s;for(let i=1;i<N;i++){const p=segs[i-1].position,q=segs[i].position,dx=q.x-p.x,dz=q.z-p.z,d=Math.hypot(dx,dz)||1;if(d>sd){q.x=p.x+dx/d*sd;q.z=p.z+dz/d*sd}}
  segs.forEach((m,i)=>{const u=(1-pop)*1.7-i*.13,bump=pop>0&&u>0&&u<1?Math.sin(u*Math.PI)*.5:0,k=s*(i?1-i*.05:1.1)*(1+bump);m.scale.setScalar(k);m.position.y=.5*k+(mv?Math.abs(Math.sin(time*9-i*.7))*.12*k:0)});
  head.rotation.y=face;wg.visible=inv<=0||Math.floor(time*12)%2==0}
@@ -358,7 +381,7 @@ const nbG=new G.ExtrudeGeometry(nbS,{depth:.28,bevelEnabled:false}).translate(0,
 function addNitro(){const g=new G.Group();g.add(new G.Mesh(nbG,nbM),new G.Mesh(nhG,nhM));g.scale.setScalar(.9);const[x,z]=rpos();g.position.set(x,1.4,z);play.add(g);nitros.push(g)}
 function nitroReset(){nitro=100;nOn=false;NM=1;nitroT=0;nHold=false;nLast=-1;nitros.forEach(o=>play.remove(o));nitros.length=0}
 function nitroStep(dt,ix,iz){const hp=head.position,mv=Math.hypot(ix,iz)>.12,want=(nHold||keys.Shift||keys.n)&&mv;nWarnT-=dt;
- if(want&&nitro>0){nitro=Math.max(0,nitro-dt*34);NM=1.75;nOn=true}else{NM=1;nOn=false;if((nHold||keys.Shift||keys.n)&&nitro<=0&&nWarnT<=0){nWarnT=2.5;banner('⚡ Nitro habis! Ambil item ⚡ dan jawab soalnya',2.2)}}
+ if(want&&nitro>0){nitro=Math.max(0,nitro-dt*34*(SHP.tank?.65:1));NM=1.75;nOn=true}else{NM=1;nOn=false;if((nHold||keys.Shift||keys.n)&&nitro<=0&&nWarnT<=0){nWarnT=2.5;banner('⚡ Nitro habis! Ambil item ⚡ dan jawab soalnya',2.2)}}
  nitroT-=dt;if(nitros.length<2&&nitroT<=0){addNitro();nitroT=3}
  for(let i=nitros.length-1;i>=0;i--){const o=nitros[i];o.rotation.y+=dt*2.6;o.position.y=1.4+Math.sin(time*3+i*2)*.18;o.children[1].scale.setScalar(1+Math.sin(time*5+i)*.1);
   if(Math.hypot(wp(hp.x-o.position.x),wp(hp.z-o.position.z))<1.2+.3*s){nitroAsk(o);break}}}
@@ -456,7 +479,7 @@ function l2Run(dt){if(!L2.on||!['nect','mate','lay','hatch','l2over'].includes(p
   if(u>=1.8&&!L2.q){L2.q=true;dr.forEach(d=>d.visible=false);ask('🌸 Soal nektar',true,ok=>{L2.q=false;const f=L2.sip;L2.sip=null;pro.visible=false;
    if(ok){L2.n++;L2.bs=Math.min(1.6,.9+L2.n*.035);f.userData.cd=6;sparks.visible=true;burst=.2;hud();banner('Nyam! Nektar manis, kupu-kupu tumbuh 🦋');if(L2.n>=20)startMate()}
    else{f.userData.cd=8;banner('Belum tepat, bunga menutup. Cari bunga lain!')}})}
- }else{const l=Math.hypot(ix,iz);if(l>.12){const k=Math.min(1,l)/l;L2.px=Math.max(-24,Math.min(24,L2.px+ix*k*7*dt));L2.pz=Math.max(-24,Math.min(24,L2.pz+iz*k*7*dt));L2.ry=Math.atan2(ix,iz)}
+ }else{const l=Math.hypot(ix,iz);if(l>.12){const k=Math.min(1,l)/l;L2.px=Math.max(-24,Math.min(24,L2.px+ix*k*7*(SHP.shoes?1.2:1)*dt));L2.pz=Math.max(-24,Math.min(24,L2.pz+iz*k*7*(SHP.shoes?1.2:1)*dt));L2.ry=Math.atan2(ix,iz)}
   b.position.set(L2.px,2+Math.sin(time*3)*.15,L2.pz);yaw(L2.ry);fl(16);
   if(phase==='nect'&&!L2.q)for(const f of L2.fl)if(f.userData.cd<=0&&Math.hypot(L2.px-f.position.x,L2.pz-f.position.z)<1.4){L2.sip=f;L2.st=t;break}}
  if(phase==='mate'){L2.ma+=dt*.35;const c=L2.mc,px=mate.position.x,pz=mate.position.z,nx=Math.max(-24,Math.min(24,c[0]+Math.cos(L2.ma)*8)),nz=Math.max(-24,Math.min(24,c[1]+Math.sin(L2.ma*1.3)*6));
@@ -691,6 +714,47 @@ mu.onclick=e=>{e.stopPropagation();muted=!muted;window.__mut=muted;mu.textConten
 document.addEventListener('visibilitychange',()=>{document.hidden?bgm.pause():play()});
 function masuk(){if(on)return;on=true;play();mu.style.display='block';cv.classList.add('out');setTimeout(()=>{run=false;cv.remove()},650)}
 cv.addEventListener('click',masuk);
+})();
+</script>
+<script>
+/* ===== TOKO: koin dari jawaban benar -> item bantu (tidak mengubah poin hasil/sheet) ===== */
+(function(){
+const ACT=['play','pupa','nect','mate'],SHOW=['play','quiz','pupa','morph','emerge','fly','nect','mate','lay','hatch'];
+const ITEMS=[
+ {ic:'❤️',n:'Nyawa +1',d:'Tambah 1 nyawa (maksimal 5).',p:8000,ok:()=>lives>=5?'Nyawa sudah penuh':'',buy:()=>{lives=Math.min(5,lives+1);hud()}},
+ {ic:'🛡️',n:'Perisai',d:'Menahan 1 serangan: patukan ayam, disambar burung, atau cuaca buruk. Maksimal 3.',p:5000,ok:()=>SHP.shield>=3?'Sudah 3 perisai':'',buy:()=>{SHP.shield++}},
+ {ic:'⚡',n:'Isi Nitro Penuh',d:'Isi ulang tenaga nitro sampai 100%.',p:3000,ok:()=>phase!=='play'?'Hanya saat jadi ulat':nitro>=100?'Nitro masih penuh':'',buy:()=>{nitro=100}},
+ {ic:'🌽',n:'Umpan Jagung',d:'Semua ayam menjauh dari ulat selama 12 detik.',p:4000,ok:()=>phase!=='play'||!chickens.length?'Hanya saat jadi ulat':'',buy:()=>{chickens.forEach(c=>c.userData.cool=12)}},
+ {ic:'👟',n:'Jamu Lincah',d:'Ulat dan kupu-kupu bergerak 20% lebih cepat (permanen).',p:10000,ok:()=>SHP.shoes?'Sudah dimiliki':'',buy:()=>{SHP.shoes=1}},
+ {ic:'🛢️',n:'Tangki Nitro Hemat',d:'Nitro terpakai 35% lebih lambat (permanen).',p:9000,ok:()=>SHP.tank?'Sudah dimiliki':'',buy:()=>{SHP.tank=1}}];
+const $sh=$('shop'),$hc=$('hc'),$shb=$('shb');
+function render(){$('shc').textContent='🪙 '+fmt(SHP.c);const L=$('shl');L.textContent='';
+ ITEMS.forEach(it=>{const why=it.ok(),r=document.createElement('div'),ic=document.createElement('div'),tx=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small'),bt=document.createElement('button');
+  r.className='it';ic.className='ic';ic.textContent=it.ic;tx.className='tx';b.textContent=it.n;sm.textContent=it.d;tx.append(b,sm);
+  if(why){const w=document.createElement('small');w.className='why';w.textContent=why;tx.appendChild(w)}
+  bt.textContent='🪙 '+it.p;bt.disabled=!!why||SHP.c<it.p;bt.onclick=()=>buy(it);r.append(ic,tx,bt);L.appendChild(r)})}
+function buy(it){if(it.ok()||SHP.c<it.p){sfx('bad');return}SHP.c-=it.p;it.buy();sfx('ok');$('shm').textContent='✅ '+it.n+' berhasil dibeli';render()}
+function openShop(){if(MP.on||SHP.open||!ACT.includes(phase))return;SHP.open=1;try{windSfx(0)}catch(e){}$('shm').textContent='Game dijeda selama toko dibuka';render();$sh.className='show'}
+function closeShop(){SHP.open=0;$sh.className=''}
+$shb.onclick=openShop;$('shx').onclick=closeShop;
+addEventListener('keydown',e=>{if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='b'||e.key==='B')SHP.open?closeShop():openShop();else if(e.key==='Escape'&&SHP.open)closeShop()});
+/* koin: +500 jawaban benar soal buku, +250 untuk soal lain */
+function addCoin(n){SHP.c+=n;$hc.classList.remove('pl');void $hc.offsetWidth;$hc.classList.add('pl')}
+const _ans=ans;ans=function(i,b){if(quiz&&!quiz.lock&&!MP.on&&i===quiz.q.a)addCoin(quiz.k==='b'?500:250);_ans(i,b)};
+/* perisai menahan semua jenis serangan (ayam, burung, cuaca) */
+const _ll=loseLife;loseLife=function(m){if(SHP.shield>0&&lives>0&&!MP.on){SHP.shield--;banner('🛡️ Perisai menahan serangan!',2);hud();return}_ll(m)};
+/* mulai ulang = toko & item direset */
+const _rs=reset;reset=function(){SHP.c=SHP.shield=SHP.shoes=SHP.tank=0;closeShop();_rs.apply(this,arguments)};
+/* jeda saat toko terbuka + tampilan chip koin/tombol toko */
+let lt='',ls='',lb='';
+const _st=step;step=function(dt){
+ const show=!MP.on&&SHOW.includes(phase),btn=!MP.on&&ACT.includes(phase);
+ if(SHP.open&&!ACT.includes(phase))closeShop();
+ const t=show?'🪙 '+fmt(SHP.c)+(SHP.shield?' · 🛡️'+SHP.shield:'')+(SHP.shoes?' · 👟':'')+(SHP.tank?' · 🛢️':''):'';
+ if(t!==lt){lt=t;$hc.textContent=t;$hc.style.display=t?'':'none'}
+ const b=btn?'flex':'none';if(b!==lb){lb=b;$shb.style.display=b}
+ if(SHP.open){if(SHP.c!==ls){ls=SHP.c}return}
+ _st(dt)};
 })();
 </script>
 </body></html>
